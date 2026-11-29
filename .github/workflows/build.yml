@@ -33,7 +33,7 @@ jobs:
           base64 -d maintenance/MainActivity.kt.gz.b64 | gzip -dc > project/app/src/main/java/com/hijoozati/app/MainActivity.kt
           test -s project/app/src/main/java/com/hijoozati/app/MainActivity.kt
           python3 maintenance/patch.py
-          base64 -d maintenance/upgrade.py.gz.b64 | gzip -dc > maintenance/upgrade.py
+          base64 -d maintenance/upgrade.py.gz.b64 | gzip -dc > maintenance/upgrade.py || true
           python3 maintenance/upgrade.py
           grep -q 'advanceTournament(id:Long)' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
           grep -q 'tournament_groups' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
