@@ -1,1 +1,3 @@
 Rebuild after fixing the closing brace in the screen animation patch.
+
+UI crop and navigation contrast fix 1796037542890
