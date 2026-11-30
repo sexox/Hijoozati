@@ -143,6 +143,7 @@ for strings_file in Path("project").rglob("strings.xml"):
         strings_file.write_text(content, encoding="utf-8")
 for manifest in Path("project").rglob("AndroidManifest.xml"):
     content = manifest.read_text(encoding="utf-8")
+    content = content.replace('android:allowBackup="true"', 'android:allowBackup="false"')
     content = re.sub(r'(android:label=")(?!@string/app_name)[^"]*(")', r'\1GOAL X\2', content, count=1)
     manifest.write_text(content, encoding="utf-8")
 
