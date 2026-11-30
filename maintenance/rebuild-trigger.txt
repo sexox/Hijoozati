@@ -1,1 +1,5 @@
-Rebuild Hijoozati 1.2.0 with only restored full-width/default screen sizing.
+Rebuild after fixing the closing brace in the screen animation patch.
+
+UI crop and navigation contrast fix 1796037542890
+
+Remove welcome dialog for GOAL X
