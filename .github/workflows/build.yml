@@ -1,11 +1,12 @@
-name: Build Hijoozati APK
+
+name: Build GOAL X APK
 
 on:
   workflow_dispatch:
+
   push:
     paths:
-      - 'Hijoozati_Project.zip'
-      - 'maintenance/**'
+      - 'GOAL_X_Glassmorphism_Updated.zip'
       - '.github/workflows/build.yml'
 
 permissions:
@@ -13,55 +14,75 @@ permissions:
 
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - name: Extract Project and Install Updated App Source
+
+      - name: Verify project ZIP
+        shell: bash
         run: |
-          test -f Hijoozati_Project.zip
-          mkdir project
-          unzip -q Hijoozati_Project.zip -d project
-          test -f project/settings.gradle.kts
-          mkdir -p project/app/src/main/java/com/hijoozati/app
-          base64 -d maintenance/MainActivity.kt.gz.b64 | gzip -dc > project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          sed -i '/fun bookingsFor(/s/else it.hour})$/else it.hour}}/' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          sed -i '/fun fixedBookings(/s/else it.hour}}$/else it.hour})/' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          test -s project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          python3 maintenance/patch.py
-          grep -q 'hourRange(h:Int)' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          grep -q 'ترتيب البطولة' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          grep -q 'bookings","tournament_id' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          grep -q 'عرض التقويم الشهري' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          grep -q 'showTournamentBookings(id:Long)' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          grep -q 'hourRange(h:Int)' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          grep -q 'setPadding(dp(14),dp(8),dp(14),dp(8))' project/app/src/main/java/com/hijoozati/app/MainActivity.kt
-          sed -i 's/versionCode = [0-9][0-9]*/versionCode = 6/; s/versionName = "[^"]*"/versionName = "1.5.0"/' project/app/build.gradle.kts
-          cp -a project/. .
-      - name: Upload Extracted Project Source
-        uses: actions/upload-artifact@v4
-        with:
-          name: Hijoozati-Source
-          path: project/
-          if-no-files-found: error
-          retention-days: 7
-      - name: Setup Gradle
+          set -euo pipefail
+
+          ZIP_NAME="GOAL_X_Glassmorphism_Updated.zip"
+
+          if [ ! -f "$ZIP_NAME" ]; then
+            echo "ERROR: $ZIP_NAME not found!"
+            exit 1
+          fi
+
+          unzip -t "$ZIP_NAME"
+
+      - name: Extract Android project
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p extracted_project
+
+          unzip -q GOAL_X_Glassmorphism_Updated.zip \
+            -d extracted_project
+
+          test -f extracted_project/settings.gradle.kts
+          test -f extracted_project/app/build.gradle.kts
+
+          cp -a extracted_project/. .
+
+      - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Build APK
+
+      - name: Build Debug APK
         run: gradle --no-daemon assembleDebug
+
       - name: Verify APK
-        run: test -s app/build/outputs/apk/debug/app-debug.apk
-      - name: Upload APK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+
+          if [ ! -s "$APK" ]; then
+            echo "APK build failed or file is missing!"
+            exit 1
+          fi
+
+          echo "APK successfully generated."
+          ls -lh "$APK"
+
+      - name: Upload GOAL X APK
         uses: actions/upload-artifact@v4
         with:
-          name: Hijoozati-APK
+          name: GOAL-X-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
