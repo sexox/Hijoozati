@@ -100,7 +100,7 @@ rep('setStroke(dp(if(isCurrent)2 else 1),if(isCurrent)Palette.blue', 'setStroke(
 rep('hour(h)+(if(isCurrent) " • الآن" else "")','hour(h)+(if(isCurrent) " • الآن" else if(isSelected) " • محددة" else "")',"selected slot label")
 rep('bookingDialog(null,h)},false),LinearLayout.LayoutParams(dp(76),dp(46)))', 'selectedHour=h;bookingDialog(null,h)},false),LinearLayout.LayoutParams(dp(76),dp(46)))', "slot tap selection")
 rep('if(ok){dlg.dismiss();showApp()}else AlertDialog.Builder(this).setTitle("الموعد غير متاح")', 'if(ok){dlg.dismiss();Toast.makeText(this,"تم حفظ الحجز بنجاح",Toast.LENGTH_SHORT).show();showApp()}else{root.performHapticFeedback(android.view.HapticFeedbackConstants.REJECT);AlertDialog.Builder(this).setTitle("الموعد غير متاح")', "regular success and haptic")
-rep('.setPositiveButton("حسناً",null).show()\n   if(teams.text.isBlank())', '.setPositiveButton("حسناً",null).show()}\n   if(teams.text.isBlank())', "conflict dialog close")
+rep('.setPositiveButton("حسناً",null).show()}\n   if(teams.text.isBlank())', '.setPositiveButton("حسناً",null).show()}}\n   if(teams.text.isBlank())', "conflict dialog close")
 rep('if(ok){dlg.dismiss();showApp()}else Toast.makeText(this,"هذا اليوم والوقت محجوز مسبقاً",Toast.LENGTH_LONG).show()', 'if(ok){dlg.dismiss();Toast.makeText(this,"تم حفظ الاشتراك الثابت",Toast.LENGTH_SHORT).show();showApp()}else{root.performHapticFeedback(android.view.HapticFeedbackConstants.REJECT);AlertDialog.Builder(this).setTitle("تعارض في الاشتراك").setMessage("هذا اليوم والوقت يتعارضان مع حجز موجود. اختر موعداً آخر.").setPositiveButton("حسناً",null).show()}', "fixed success and haptic")
 
 # Verify key features before allowing the build to continue.
