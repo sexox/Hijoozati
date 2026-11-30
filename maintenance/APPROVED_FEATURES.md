@@ -1,54 +1,71 @@
-# Hijoozati — Approved Feature Additions
+# Hijoozati — Approved Implementation Scope
 
 Branch: feature/glassmorphism-booking-suite
 
-## Approved for implementation (12 items)
+## Approved booking and management features
+- Show weekday and date clearly.
+- Show today's booking count and available hours.
+- Show daily occupancy percentage.
+- Highlight the current hour.
+- Navigate directly to a chosen date.
+- Open booking details from a slot/card.
+- Show upcoming bookings on the dashboard.
+- Warn clearly about booking conflicts.
+- Confirm before deleting any booking.
+- Add private notes to regular and fixed bookings.
+- Show an elegant first-launch welcome screen.
 
-Only these numbered proposals are approved. Do not implement the other proposal ideas unless the user explicitly approves them.
+## Approved interface and motion features (all 25)
+1. Dark navy/black gradient background.
+2. Glassmorphism cards.
+3. Subtle illuminated borders.
+4. Consistent card and button corner radii.
+5. Better spacing and reduced crowding.
+6. Consistent typography hierarchy.
+7. Clear secondary text.
+8. Gradient buttons.
+9. Tactile press animation.
+10. Ripple touch feedback.
+11. Smooth page transitions.
+12. Fade-in page content.
+13. Staggered card entrance.
+14. Smooth week/calendar changes.
+15. Clear selected-slot highlight.
+16. Smooth visual distinction between available/booked/fixed states.
+17. Success feedback after booking.
+18. Gentle feedback for conflicts.
+19. Consistent elegant booking-detail dialogs.
+20. Fixed bottom navigation with active-state indicator.
+21. Consistent icon sizes and style.
+22. Lightweight progress/loading feedback where applicable.
+23. Smooth scrolling and performance-conscious motion.
+24. Avoid heavy effects on modest devices.
+25. Respect system bars, safe insets and responsive dimensions.
 
-1. Show the weekday and date clearly.
-2. Show today's booking count.
-3. Show the number of available hours today.
-4. Show a daily occupancy percentage indicator.
-5. Highlight the current time slot.
-6. Allow quick navigation to a selected date.
-7. Open booking details when a booking slot/card is tapped.
-13. Show upcoming bookings on the home screen.
-14. Warn when the user attempts to book an already-booked slot.
-15. Ask for confirmation before deleting a booking.
-21. Add private notes to each booking.
-25. Show an elegant welcome/splash screen when opening the app.
-
-## Data preservation and recurring booking rules
-
+## Data integrity and recurrence rules
 - Preserve every existing regular booking and fixed/recurring subscription.
-- Do not clear, reset, drop, or recreate the SQLite database.
-- Do not delete or rewrite existing booking records during migration.
-- A newly created weekly fixed subscription may have a future start date.
-- Before that start date, its recurring weekday/time remains available.
-- Starting from the chosen start date/week, show the same weekday and start time as fixed/booked every week indefinitely.
-- Prevent regular bookings from conflicting with active fixed bookings, including future occurrences.
-- Existing fixed subscriptions must remain valid and must not disappear or be shifted by a schema migration.
-- A regular booking lasts one hour; fixed bookings display the start time only.
-- The existing weekly calendar and unlimited recurrence horizon remain the chosen behavior.
+- Never clear, reset, drop, or recreate the SQLite database.
+- Add database changes only with non-destructive migrations.
+- New weekly fixed subscriptions may start on a future date.
+- Before the chosen start date, their weekly weekday/time remains available.
+- From the start date onward, the same weekday and start time are booked every week indefinitely.
+- Prevent conflicts between regular bookings and active fixed subscriptions, including future start dates.
+- Existing fixed subscriptions remain valid; their start dates and records are not shifted.
+- Regular bookings last one hour; fixed subscriptions display start time only.
+- Weekly calendar and unlimited recurrence horizon remain in effect.
 
-## Existing approved layout adjustments
+## Layout constants
+- No app logo/image in the dashboard header.
+- Upper dashboard content sits slightly lower.
+- Bottom navigation/icons sit slightly higher, with a safe lower margin.
+- Keep responsive default screen sizing; no user-facing resize/reposition controls.
 
-- Remove the app logo/image from the dashboard header.
-- Move the upper dashboard content slightly down.
-- Lift the lower navigation area/icons slightly, leaving a small safe margin below.
-- Keep default, responsive screen sizing; do not add user controls for resizing or repositioning UI elements.
+## Explicit exclusions
+- No automatic backups.
+- No cloud, external APIs, external services, or accounts for these features.
+- No unrelated features beyond this approved scope.
+- Preserve the existing application; do not rebuild from scratch.
 
-## Explicitly not approved
-
-- The 25 additional interface/smoothness/effects ideas proposed after this list are suggestions only, not approved for implementation yet.
-- Do not add automatic backups.
-- Do not add external services, cloud dependencies, or accounts for these features. Implement locally within the Android app.
-- Do not implement any unapproved suggestion or unrelated feature.
-- Do not rebuild the app from scratch; preserve existing app functionality.
-
-## Verification requirements
-
-- Build the Android APK after implementation.
-- Do not claim an APK is ready until the workflow succeeds and the APK artifact is verified.
-- Do not claim runtime/device testing unless it was actually performed.
+## Verification
+- Build and verify the APK artifact before claiming completion.
+- Do not claim device/runtime testing unless actually performed.
