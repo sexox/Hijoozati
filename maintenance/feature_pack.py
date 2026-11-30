@@ -92,6 +92,17 @@ rep('private fun card(title:String,sub:String,action:()->Unit){val v=LinearLayou
 'private fun card(title:String,sub:String,action:()->Unit){val v=LinearLayout(this).apply{orientation=1;background=panel();foreground=RippleDrawable(ColorStateList.valueOf(Color.argb(35,255,255,255)),null,GradientDrawable().apply{cornerRadius=dp(18).toFloat();setColor(Color.WHITE)});elevation=dp(2).toFloat();setPadding(dp(13),dp(8),dp(13),dp(8));',"card ripple")
 rep('dateLabel(today),11f,Palette.white,true)','"${days[weekday(today)]} • ${dateLabel(today)}",11f,Palette.white,true)',"weekday date display")
 rep('else Toast.makeText(this,"تعذر الحفظ: الوقت محجوز أو خارج مدة البطولة",Toast.LENGTH_LONG).show()','else AlertDialog.Builder(this).setTitle("الموعد غير متاح").setMessage("هذه الساعة محجوزة مسبقاً أو خارج مدة البطولة. اختر ساعة أخرى.").setPositiveButton("حسناً",null).show()',"conflict warning")
+# Selection feedback and success/conflict micro-interactions.
+rep('private var page="home";private var showMonth=false;', 'private var page="home";private var selectedHour=-1;private var showMonth=false;', "selected slot state")
+rep('val isCurrent=isToday&&h==currentHour', 'val isCurrent=isToday&&h==currentHour;val isSelected=selectedHour==h', "selected slot state")
+rep('if(isCurrent)Color.rgb(37,54,91) else if(available)', 'if(isCurrent||isSelected)Color.rgb(37,54,91) else if(available)', "selected slot fill")
+rep('setStroke(dp(if(isCurrent)2 else 1),if(isCurrent)Palette.blue', 'setStroke(dp(if(isCurrent||isSelected)2 else 1),if(isCurrent||isSelected)Palette.blue', "selected slot border")
+rep('if(isCurrent) " • الآن" else ""', 'if(isCurrent) " • الآن" else if(isSelected) " • محددة" else ""', "selected slot label")
+rep('bookingDialog(null,h)},false),LinearLayout.LayoutParams(dp(76),dp(46)))', 'selectedHour=h;bookingDialog(null,h)},false),LinearLayout.LayoutParams(dp(76),dp(46)))', "slot tap selection")
+rep('if(ok){dlg.dismiss();showApp()}else AlertDialog.Builder(this).setTitle("الموعد غير متاح")', 'if(ok){dlg.dismiss();Toast.makeText(this,"تم حفظ الحجز بنجاح",Toast.LENGTH_SHORT).show();showApp()}else{root.performHapticFeedback(android.view.HapticFeedbackConstants.REJECT);AlertDialog.Builder(this).setTitle("الموعد غير متاح")', "regular success and haptic")
+rep('.setPositiveButton("حسناً",null).show()}\n   if(teams.text.isBlank())', '.setPositiveButton("حسناً",null).show()}\n   if(teams.text.isBlank())', "conflict dialog close")
+rep('if(ok){dlg.dismiss();showApp()}else Toast.makeText(this,"هذا اليوم والوقت محجوز مسبقاً",Toast.LENGTH_LONG).show()', 'if(ok){dlg.dismiss();Toast.makeText(this,"تم حفظ الاشتراك الثابت",Toast.LENGTH_SHORT).show();showApp()}else{root.performHapticFeedback(android.view.HapticFeedbackConstants.REJECT);AlertDialog.Builder(this).setTitle("تعارض في الاشتراك").setMessage("هذا اليوم والوقت يتعارضان مع حجز موجود. اختر موعداً آخر.").setPositiveButton("حسناً",null).show()}', "fixed success and haptic")
+
 # Verify key features before allowing the build to continue.
 for marker in ['ALTER TABLE bookings ADD COLUMN note','fun bookingsFor(date:String)','تاريخ بداية الاشتراك','إشغال اليوم','val isCurrent=isToday','private fun confirmDelete','welcomeScreen()','اختيار تاريخ','المواعيد القادمة','MotionEvent.ACTION_DOWN','content.animate()']:
  if marker not in s: raise SystemExit("Validation failed: "+marker)
