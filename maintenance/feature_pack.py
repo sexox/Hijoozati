@@ -114,7 +114,7 @@ rep('setPadding(dp(5),dp(2),dp(5),dp(8));elevation=dp(8).toFloat()','setPadding(
 rep('Triple("home","⌂","الرئيسية"),Triple("bookings","▦","الحجوزات"),Triple("tournaments","♜","البطولات"),Triple("more","⋯","المزيد")',
 'Triple("home","⌂","الرئيسية"),Triple("bookings","▦","الحجوزات"),Triple("tournaments","♟","البطولات"),Triple("more","•••","المزيد")',"navigation icon glyphs")
 rep('addView(txt(ico,19f,if(active)Palette.blue else Palette.muted,true))\n    addView(txt(label,9.5f,if(active)Palette.white else Palette.muted,true))',
-'addView(txt(ico,22f,if(active)Color.rgb(112,170,255) else Color.rgb(190,204,225),true).apply{includeFontPadding=true;setPadding(dp(4),dp(2),dp(4),dp(1)})\n    addView(txt(label,11f,if(active)Palette.white else Color.rgb(190,204,225),true).apply{includeFontPadding=true;setPadding(dp(3),dp(3),dp(3),dp(5));maxLines=1})',"navigation icon and label legibility")
+'addView(txt(ico,22f,if(active)Color.rgb(112,170,255) else Color.rgb(190,204,225),true).apply{includeFontPadding=true;setPadding(dp(4),dp(2),dp(4),dp(1))})\n    addView(txt(label,11f,if(active)Palette.white else Color.rgb(190,204,225),true).apply{includeFontPadding=true;setPadding(dp(3),dp(3),dp(3),dp(5));maxLines=1})',"navigation icon and label legibility")
 rep('val muted=Color.rgb(151,164,187)','val muted=Color.rgb(190,202,221)',"global secondary text contrast")
 
 # Verify key features before allowing the build to continue.
