@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 p=Path("project/app/src/main/java/com/hijoozati/app/MainActivity.kt")
 s=p.read_text(encoding="utf-8")
