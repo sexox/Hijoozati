@@ -103,6 +103,20 @@ rep('if(ok){dlg.dismiss();showApp()}else AlertDialog.Builder(this).setTitle("ا�
 rep('.setPositiveButton("حسناً",null).show()}\n   if(teams.text.isBlank())', '.setPositiveButton("حسناً",null).show()}}\n   if(teams.text.isBlank())', "conflict dialog close")
 rep('if(ok){dlg.dismiss();showApp()}else Toast.makeText(this,"هذا اليوم والوقت محجوز مسبقاً",Toast.LENGTH_LONG).show()', 'if(ok){dlg.dismiss();Toast.makeText(this,"تم حفظ الاشتراك الثابت",Toast.LENGTH_SHORT).show();showApp()}else{root.performHapticFeedback(android.view.HapticFeedbackConstants.REJECT);AlertDialog.Builder(this).setTitle("تعارض في الاشتراك").setMessage("هذا اليوم والوقت يتعارضان مع حجز موجود. اختر موعداً آخر.").setPositiveButton("حسناً",null).show()}', "fixed success and haptic")
 
+# Responsive layout and legible navigation polish (targeted UI-only fixes).
+rep('heroActions.addView(btn("＋ حجز جديد",{page="bookings";showApp()},true),LinearLayout.LayoutParams(0,dp(49),1f).apply{marginEnd=dp(6);topMargin=dp(12)})',
+'heroActions.addView(btn("＋ حجز جديد",{page="bookings";showApp()},true),LinearLayout.LayoutParams(0,dp(56),1f).apply{marginEnd=dp(6);topMargin=dp(12)})',"home primary button height")
+rep('heroActions.addView(btn("حجز ثابت",{page="fixed";showApp()},false),LinearLayout.LayoutParams(0,dp(49),1f).apply{marginStart=dp(6);topMargin=dp(12)})',
+'heroActions.addView(btn("حجز ثابت",{page="fixed";showApp()},false),LinearLayout.LayoutParams(0,dp(56),1f).apply{marginStart=dp(6);topMargin=dp(12)})',"home fixed button height")
+rep('setPadding(dp(16),dp(15),dp(16),dp(25))','setPadding(dp(16),dp(15),dp(16),dp(30))',"home hero bottom breathing room")
+rep('root.addView(nav(),LinearLayout.LayoutParams(-1,dp(64)))','root.addView(nav(),LinearLayout.LayoutParams(-1,dp(76)))',"bottom navigation safe height")
+rep('setPadding(dp(5),dp(2),dp(5),dp(8));elevation=dp(8).toFloat()','setPadding(dp(5),dp(3),dp(5),dp(3));elevation=dp(8).toFloat()',"bottom navigation inner spacing")
+rep('Triple("home","⌂","الرئيسية"),Triple("bookings","▦","الحجوزات"),Triple("tournaments","♜","البطولات"),Triple("more","⋯","المزيد")',
+'Triple("home","⌂","الرئيسية"),Triple("bookings","▦","الحجوزات"),Triple("tournaments","♟","البطولات"),Triple("more","•••","المزيد")',"navigation icon glyphs")
+rep('addView(txt(ico,19f,if(active)Palette.blue else Palette.muted,true))\n    addView(txt(label,9.5f,if(active)Palette.white else Palette.muted,true))',
+'addView(txt(ico,22f,if(active)Color.rgb(112,170,255) else Color.rgb(190,204,225),true).apply{includeFontPadding=true;setPadding(dp(4),dp(2),dp(4),dp(1)})\n    addView(txt(label,11f,if(active)Palette.white else Color.rgb(190,204,225),true).apply{includeFontPadding=true;setPadding(dp(3),dp(3),dp(3),dp(5));maxLines=1})',"navigation icon and label legibility")
+rep('val muted=Color.rgb(151,164,187)','val muted=Color.rgb(190,202,221)',"global secondary text contrast")
+
 # Verify key features before allowing the build to continue.
 for marker in ['ALTER TABLE bookings ADD COLUMN note','fun bookingsFor(date:String)','تاريخ بداية الاشتراك','إشغال اليوم','val isCurrent=isToday','private fun confirmDelete','welcomeScreen()','اختيار تاريخ','المواعيد القادمة','MotionEvent.ACTION_DOWN','content.animate()']:
  if marker not in s: raise SystemExit("Validation failed: "+marker)
