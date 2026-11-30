@@ -117,11 +117,11 @@ print("Premium feature pack applied")
 # Apply the approved GOAL X product name to the Android launcher label.
 for strings_file in Path("project").rglob("strings.xml"):
     content = strings_file.read_text(encoding="utf-8")
-    content, count = re.subn(r'(<string\\s+name="app_name"[^>]*>).*?(</string>)', r'\\1GOAL X\\2', content, count=1, flags=re.S)
+    content, count = re.subn(r'(<string\s+name="app_name"[^>]*>).*?(</string>)', r'\1GOAL X\2', content, count=1, flags=re.S)
     if count:
         strings_file.write_text(content, encoding="utf-8")
 for manifest in Path("project").rglob("AndroidManifest.xml"):
     content = manifest.read_text(encoding="utf-8")
-    content = re.sub(r'(android:label=")(?!@string/app_name)[^"]*(")', r'\\1GOAL X\\2', content, count=1)
+    content = re.sub(r'(android:label=")(?!@string/app_name)[^"]*(")', r'\1GOAL X\2', content, count=1)
     manifest.write_text(content, encoding="utf-8")
 
