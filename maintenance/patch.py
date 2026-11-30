@@ -206,3 +206,29 @@ if padding_count != 1 or 'R.drawable.hijoozati_logo' in home:
 text = text[:home_start] + home + text[home_end:]
 source.write_text(text, encoding='utf-8')
 print('Dashboard header and bottom spacing updated')
+
+
+# Respect Android status/navigation system-bar insets on all screen sizes.
+# This fixes edge-to-edge clipping on newer Android versions without fixed
+# device-specific screen dimensions.
+text = source.read_text(encoding='utf-8')
+text = text.replace('import android.view.View', 'import android.view.View\\nimport android.view.WindowInsets\\nimport android.os.Build')
+old_root = 'setPadding(0,0,0,0)};val sc=ScrollView(this)'
+new_root = 'setPadding(0,0,0,0)};root.setOnApplyWindowInsetsListener{v,insets->val topInset=if(Build.VERSION.SDK_INT>=30)insets.getInsets(WindowInsets.Type.statusBars()).top else insets.systemWindowInsetTop;val bottomInset=if(Build.VERSION.SDK_INT>=30)insets.getInsets(WindowInsets.Type.navigationBars()).bottom else insets.systemWindowInsetBottom;v.setPadding(0,topInset+dp(10),0,bottomInset+dp(10));insets};val sc=ScrollView(this)'
+if old_root not in text:
+    raise SystemExit('Root layout anchor missing; refusing unsafe screen-inset edit')
+text = text.replace(old_root, new_root, 1)
+old_content = 'content=LinearLayout(this).apply{orientation=1;setPadding(dp(14),dp(8),dp(14),dp(8))}'
+new_content = 'content=LinearLayout(this).apply{orientation=1;setPadding(dp(14),dp(14),dp(14),dp(8))}'
+if old_content not in text:
+    raise SystemExit('Content padding anchor missing; refusing unsafe top spacing edit')
+text = text.replace(old_content, new_content, 1)
+old_nav = 'setPadding(dp(5),dp(5),dp(5),dp(5));elevation=dp(8).toFloat()'
+new_nav = 'setPadding(dp(5),dp(2),dp(5),dp(8));elevation=dp(8).toFloat()'
+if old_nav not in text:
+    raise SystemExit('Navigation padding anchor missing; refusing unsafe icon alignment edit')
+text = text.replace(old_nav, new_nav, 1)
+if 'WindowInsets.Type.navigationBars()' not in text or 'topInset+dp(10)' not in text or 'bottomInset+dp(10)' not in text:
+    raise SystemExit('System bar inset validation failed')
+source.write_text(text, encoding='utf-8')
+print('Responsive screen insets and navigation alignment applied')
