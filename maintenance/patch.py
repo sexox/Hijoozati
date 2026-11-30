@@ -193,21 +193,16 @@ source.write_text(text, encoding='utf-8')
 
 # Final dashboard polish requested: no app image in the header and a little
 # breathing room below the two primary booking actions.
+import re
 home_start = text.index(' private fun home(){')
 home_end = text.index(' private fun bookingPage(){', home_start)
 home = text[home_start:home_end]
-logo_line = '   val logo=ImageView(this).apply{setImageResource(R.drawable.hijoozati_logo);scaleType=ImageView.ScaleType.FIT_CENTER;background=GradientDrawable().apply{shape=GradientDrawable.OVAL;setColor(Color.rgb(255,255,255));setStroke(dp(2),Color.rgb(194,148,255))};setPadding(dp(5),dp(5),dp(5),dp(5))}'
-logo_add = '   heroTop.addView(logo,LinearLayout.LayoutParams(dp(54),dp(54)))'
-if logo_line not in home or logo_add not in home:
-    raise SystemExit('Dashboard logo code did not match; refusing unsafe edit')
-home = home.replace(logo_line + chr(10), '')
-home = home.replace(logo_add + chr(10), '')
-old_padding = 'setPadding(dp(16),dp(15),dp(16),dp(15))'
-if old_padding not in home:
-    raise SystemExit('Dashboard card padding did not match; refusing unsafe edit')
-home = home.replace(old_padding, 'setPadding(dp(16),dp(15),dp(16),dp(25))', 1)
-if 'R.drawable.hijoozati_logo' in home or 'dp(25))' not in home:
-    raise SystemExit('Dashboard visual validation failed')
+home, logo_count = re.subn(r'^\s*val logo=ImageView\(this\).*?\n\s*heroTop\.addView\(logo,LinearLayout\.LayoutParams\(dp\(54\),dp\(54\)\)\)\n', '', home, count=1, flags=re.M)
+if logo_count != 1:
+    raise SystemExit('Expected exactly one dashboard logo block; refusing unsafe edit')
+home, padding_count = re.subn(r'setPadding\(dp\(16\),dp\(15\),dp\(16\),dp\(15\)\)', 'setPadding(dp(16),dp(15),dp(16),dp(25))', home, count=1)
+if padding_count != 1 or 'R.drawable.hijoozati_logo' in home:
+    raise SystemExit('Dashboard spacing/logo validation failed')
 text = text[:home_start] + home + text[home_end:]
 source.write_text(text, encoding='utf-8')
 print('Dashboard header and bottom spacing updated')
