@@ -20,6 +20,11 @@ rep('''background=if(accent) GradientDrawable(GradientDrawable.Orientation.TL_BR
     else GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(37,34,57),Color.rgb(19,19,32))).apply{cornerRadius=dp(15).toFloat();setStroke(dp(1),Color.rgb(75,68,105))}''','''background=if(accent) GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(32,94,210),Color.rgb(10,34,78))).apply{cornerRadius=dp(15).toFloat();setStroke(dp(1),Color.rgb(82,150,255))}
     else GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(25,37,57),Color.rgb(8,15,28))).apply{cornerRadius=dp(15).toFloat();setStroke(dp(1),Color.rgb(64,88,125))}''',"button palette")
 rep('''root.addView(nav(),LinearLayout.LayoutParams(-1,dp(64)));setContentView(root)}''','''root.addView(nav(),LinearLayout.LayoutParams(-1,dp(64)));setContentView(root);content.alpha=0f;content.translationY=dp(8).toFloat();content.animate().alpha(1f).translationY(0f).setDuration(260).start();for(i in 0 until content.childCount){val v=content.getChildAt(i);v.alpha=0f;v.translationY=dp(7).toFloat();v.animate().alpha(1f).translationY(0f).setStartDelay((i*22L).coerceAtMost(180L)).setDuration(230).start()}}''',"page transitions")
+rep('''  setOnClickListener{action()}
+ }''','''  setOnClickListener{action()}
+  setOnTouchListener{v,event->when(event.action){android.view.MotionEvent.ACTION_DOWN->v.animate().scaleX(.97f).scaleY(.97f).setDuration(80).start();android.view.MotionEvent.ACTION_UP,android.view.MotionEvent.ACTION_CANCEL->v.animate().scaleX(1f).scaleY(1f).setDuration(130).start()};false}
+ }''',"button press animation")
+
 rep('''top.addView(btn("＋ ثابت",{page="fixed";showApp()},true),LinearLayout.LayoutParams(dp(86),dp(46)))
   content.addView(top,LinearLayout.LayoutParams(-1,-2).apply{topMargin=dp(5)})
   gap(10);weekPicker();''','''top.addView(btn("＋ ثابت",{page="fixed";showApp()},true),LinearLayout.LayoutParams(dp(82),dp(46)))
@@ -58,7 +63,7 @@ s=s.replace("Color.rgb(27,24,43),Color.rgb(13,14,25)","Color.rgb(17,29,49),Color
 s=s.replace("Color.rgb(62,55,87)","Color.rgb(47,75,115)")
 s=s.replace("Color.rgb(93,48,135),Color.rgb(48,34,73)","Color.rgb(22,76,164),Color.rgb(9,31,70)")
 s=s.replace("Color.rgb(151,91,207)","Color.rgb(65,132,255)")
-for marker in ["private fun quickBooking()","private fun copyBooking(b:Booking)","private fun searchBookings()","private fun notificationCenter()","Color.argb(218,24,39,63)","content.animate()"]:
+for marker in ["android.view.MotionEvent.ACTION_DOWN","private fun quickBooking()","private fun copyBooking(b:Booking)","private fun searchBookings()","private fun notificationCenter()","Color.argb(218,24,39,63)","content.animate()"]:
  if marker not in s: raise SystemExit("Missing validation marker: "+marker)
 p.write_text(s,encoding="utf-8")
 print("Hijoozati upgrade applied")
