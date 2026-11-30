@@ -9,7 +9,7 @@ def rep(a,b,n):
 rep('data class Booking(val id:Long,val date:String,val recurring:Boolean,val weekday:Int,val hour:Int,val teams:String,val tournamentId:Long?,val result:String)',
 'data class Booking(val id:Long,val date:String,val recurring:Boolean,val weekday:Int,val hour:Int,val teams:String,val tournamentId:Long?,val result:String,val note:String="")',"booking model")
 rep('SQLiteOpenHelper(c,"hijoozati.db",null,6)','SQLiteOpenHelper(c,"hijoozati.db",null,7)',"database version")
-rep("result TEXT NOT NULL DEFAULT '')")","result TEXT NOT NULL DEFAULT '',note TEXT NOT NULL DEFAULT '')")","new database note column")
+rep("result TEXT NOT NULL DEFAULT '')\\")","result TEXT NOT NULL DEFAULT '',note TEXT NOT NULL DEFAULT '')\\")","new database note column")
 rep('if(old<6){d.execSQL("CREATE TABLE IF NOT EXISTS tournament_groups(tournament_id INTEGER NOT NULL,team_id INTEGER NOT NULL,group_name TEXT NOT NULL,PRIMARY KEY(tournament_id,team_id))")}\n }',
 'if(old<6){d.execSQL("CREATE TABLE IF NOT EXISTS tournament_groups(tournament_id INTEGER NOT NULL,team_id INTEGER NOT NULL,group_name TEXT NOT NULL,PRIMARY KEY(tournament_id,team_id))")}\n  if(old<7){try{d.execSQL("ALTER TABLE bookings ADD COLUMN note TEXT NOT NULL DEFAULT \'\'")}catch(_:Exception){}}\n }',"safe migration")
 rep("SELECT id,date,recurring,weekday,hour,teams,tournament_id,result FROM bookings ORDER BY date,weekday,hour","SELECT id,date,recurring,weekday,hour,teams,tournament_id,result,note FROM bookings ORDER BY date,weekday,hour","booking query")
