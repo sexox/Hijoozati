@@ -108,6 +108,27 @@ rep('addView(txt(ico,19f,if(active)Palette.blue else Palette.muted,true))\n    a
 'addView(txt(ico,22f,if(active)Color.rgb(112,170,255) else Color.rgb(190,204,225),true).apply{includeFontPadding=true;setPadding(dp(4),dp(2),dp(4),dp(1))})\n    addView(txt(label,11f,if(active)Palette.white else Color.rgb(190,204,225),true).apply{includeFontPadding=true;setPadding(dp(3),dp(3),dp(3),dp(5));maxLines=1})',"navigation icon and label legibility")
 rep('val muted=Color.rgb(151,164,187)','val muted=Color.rgb(190,202,221)',"global secondary text contrast")
 
+
+# Refine the native glass surfaces and reduce entrance-animation work on long pages.
+rep('setBackgroundColor(Palette.bg);setPadding(0,0,0,0)',
+    'background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(8,18,35),Color.rgb(4,8,17),Color.rgb(10,17,33)));setPadding(0,0,0,0)',
+    "gradient glass backdrop")
+rep('intArrayOf(Color.rgb(83,39,125),Color.rgb(35,25,57),Color.rgb(18,19,32))',
+    'intArrayOf(Color.argb(226,35,73,122),Color.argb(210,15,34,63),Color.argb(198,7,16,31))',
+    "translucent glass hero")
+rep('Color.rgb(126,78,178)',
+    'Color.argb(175,83,145,220)',
+    "hero glass border")
+rep('intArrayOf(Color.rgb(17,29,49),Color.rgb(5,11,22))',
+    'intArrayOf(Color.argb(232,20,39,65),Color.argb(222,6,15,29))',
+    "glass navigation surface")
+rep('brand.addView(txt("حجوزاتي",23f,Palette.white,true)',
+    'brand.addView(txt("GOAL X",23f,Palette.white,true)',
+    "GOAL X dashboard identity")
+rep('for(i in 0 until content.childCount)',
+    'for(i in 0 until minOf(content.childCount,8))',
+    "bounded entrance animation")
+
 # Verify key features before allowing the build to continue.
 for marker in ['ALTER TABLE bookings ADD COLUMN note','fun bookingsFor(date:String)','تاريخ بداية الاشتراك','إشغال اليوم','val isCurrent=isToday','private fun confirmDelete','اختيار تاريخ','المواعيد القادمة','MotionEvent.ACTION_DOWN','content.animate()']:
  if marker not in s: raise SystemExit("Validation failed: "+marker)
