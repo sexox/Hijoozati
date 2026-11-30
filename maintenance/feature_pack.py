@@ -20,17 +20,7 @@ rep("fun conflict(date:String,rec:Boolean,w:Int,h:Int,except:Long?):Boolean{val 
 "fun conflict(date:String,rec:Boolean,w:Int,h:Int,except:Long?):Boolean{val target=weekday(date);return allBookings().any{b->b.id!=except&&b.hour==h&&when{rec&&b.recurring->w==b.weekday;rec->w==weekday(b.date)&&b.date>=date;b.recurring->date>=b.date&&target==b.weekday;else->date==b.date}}}","weekly overlap and future start conflicts")
 rep("fun saveBooking(date:String,rec:Boolean,w:Int,h:Int,teams:String,tournament:Long?,id:Long?):Boolean{","fun saveBooking(date:String,rec:Boolean,w:Int,h:Int,teams:String,tournament:Long?,id:Long?,note:String=\"\"):Boolean{","save notes")
 rep('put("tournament_id",tournament)}','put("tournament_id",tournament);put("note",note)}',"save note value")
-# Welcome experience, shown once and stored locally.
-rep("override fun onCreate(b:Bundle?){super.onCreate(b);db=LocalDb(this);window.statusBarColor=Palette.bg;window.navigationBarColor=Palette.bg;showApp()}",
-"override fun onCreate(b:Bundle?){super.onCreate(b);db=LocalDb(this);window.statusBarColor=Palette.bg;window.navigationBarColor=Palette.bg;showApp();if(!getSharedPreferences(\"hijoozati_ui\",0).getBoolean(\"welcome_seen\",false))welcomeScreen()}","welcome entry")
-rep(" private fun dp(v:Int)=",''' private fun welcomeScreen(){
-  val panel=LinearLayout(this).apply{orientation=1;gravity=Gravity.CENTER;background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(25,55,102),Color.rgb(7,16,33))).apply{cornerRadius=dp(22).toFloat();setStroke(dp(1),Color.rgb(75,139,240))};setPadding(dp(22),dp(22),dp(22),dp(18))}
-  panel.addView(txt("GOAL X",27f,Palette.white,true));panel.addView(txt("إدارة ملعبك باحترافية",13f,Color.rgb(190,213,250),true))
-  panel.addView(txt("كل الحجوزات والفرق والبطولات في مكان واحد.",11f,Palette.muted).apply{setPadding(0,dp(10),0,dp(10))})
-  val dialog=AlertDialog.Builder(this).setView(panel).setPositiveButton("ابدأ الآن"){_,_->getSharedPreferences("hijoozati_ui",0).edit().putBoolean("welcome_seen",true).apply()}.setCancelable(false).create()
-  dialog.setOnShowListener{dialog.window?.setBackgroundDrawableResource(android.R.color.transparent);dialog.getButton(-1)?.setTextColor(Palette.blue)};dialog.show()
- }
- private fun dp(v:Int)=''',"welcome dialog")
+# Welcome dialog intentionally removed: launch directly into the dashboard.
 # Dashboard occupancy progress.
 rep("  content.addView(section)\n  val stats=listOf(","""  content.addView(section)
   val percent=(todays.size*10).coerceAtMost(100)
@@ -118,12 +108,12 @@ rep('addView(txt(ico,19f,if(active)Palette.blue else Palette.muted,true))\n    a
 rep('val muted=Color.rgb(151,164,187)','val muted=Color.rgb(190,202,221)',"global secondary text contrast")
 
 # Verify key features before allowing the build to continue.
-for marker in ['ALTER TABLE bookings ADD COLUMN note','fun bookingsFor(date:String)','تاريخ بداية الاشتراك','إشغال اليوم','val isCurrent=isToday','private fun confirmDelete','welcomeScreen()','اختيار تاريخ','المواعيد القادمة','MotionEvent.ACTION_DOWN','content.animate()']:
+for marker in ['ALTER TABLE bookings ADD COLUMN note','fun bookingsFor(date:String)','تاريخ بداية الاشتراك','إشغال اليوم','val isCurrent=isToday','private fun confirmDelete','اختيار تاريخ','المواعيد القادمة','MotionEvent.ACTION_DOWN','content.animate()']:
  if marker not in s: raise SystemExit("Validation failed: "+marker)
 p.write_text(s,encoding="utf-8")
 print("Premium feature pack applied")
 
-# Apply the approved product name to the Android launcher label and in-app welcome title.
+# Apply the approved GOAL X product name to the Android launcher label.
 for strings_file in Path("project").rglob("strings.xml"):
     content = strings_file.read_text(encoding="utf-8")
     content, count = re.subn(r'(<string\\s+name="app_name"[^>]*>).*?(</string>)', r'\\1GOAL X\\2', content, count=1, flags=re.S)
