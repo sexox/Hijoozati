@@ -212,7 +212,7 @@ print('Dashboard header and bottom spacing updated')
 # This fixes edge-to-edge clipping on newer Android versions without fixed
 # device-specific screen dimensions.
 text = source.read_text(encoding='utf-8')
-text = text.replace('import android.view.View', 'import android.view.View\\nimport android.view.WindowInsets\\nimport android.os.Build')
+text = text.replace('import android.view.View', 'import android.view.View' + chr(10) + 'import android.view.WindowInsets' + chr(10) + 'import android.os.Build')
 old_root = 'setPadding(0,0,0,0)};val sc=ScrollView(this)'
 new_root = 'setPadding(0,0,0,0)};root.setOnApplyWindowInsetsListener{v,insets->val topInset=if(Build.VERSION.SDK_INT>=30)insets.getInsets(WindowInsets.Type.statusBars()).top else insets.systemWindowInsetTop;val bottomInset=if(Build.VERSION.SDK_INT>=30)insets.getInsets(WindowInsets.Type.navigationBars()).bottom else insets.systemWindowInsetBottom;v.setPadding(0,topInset+dp(10),0,bottomInset+dp(10));insets};val sc=ScrollView(this)'
 if old_root not in text:
