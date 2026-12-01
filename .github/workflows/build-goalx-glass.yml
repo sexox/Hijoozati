@@ -1,0 +1,61 @@
+name: Build GOAL X Dark Frosted Glass APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'GOAL_X_Dark_Frosted_Glass/**'
+      - '.github/workflows/build-goalx-glass.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build GOAL X Android APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: GOAL_X_Dark_Frosted_Glass
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Restore Kotlin source
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 -d app/src/main/java/com/hijoozati/app/MainActivity.kt.gz.b64 | gzip -d > app/src/main/java/com/hijoozati/app/MainActivity.kt
+          test -s app/src/main/java/com/hijoozati/app/MainActivity.kt
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Verify APK output
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK_PATH"
+          ls -lh "$APK_PATH"
+          file "$APK_PATH"
+
+      - name: Upload GOAL X APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GOAL-X-Dark-Frosted-Glass-APK
+          path: GOAL_X_Dark_Frosted_Glass/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
